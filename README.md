@@ -14,3 +14,25 @@ Enseignants, directions d’établissement, formateurs, conseillers d’orientat
 Définir les rôles utilisateurs, l’accessibilité, les règles de conservation des données et un premier cas d’usage. Utiliser uniquement des données fictives pour les prototypes.
 
 Suivi central : [GITHUB_PROJECTS_SYNC.md](https://github.com/secouworld/github-sync/blob/main/GITHUB_PROJECTS_SYNC.md).
+## Classement et suivi
+
+- **Catégorie :** Logiciel
+- **Secteur :** Métiers — Éducation & Enseignement
+- **Lien :** https://github.com/secouworld/education-enseignement
+- **Description :** Ressources et idées d’outils numériques pour l’enseignement.
+
+## Fonctionnalités prévues
+
+- Emploi du temps, notes, absences et cours en ligne
+
+## Structure
+
+- `docs/` : documentation du projet
+- `src/` : squelette logiciel prévu, le cas échéant
+- `scripts/` : squelette utilitaire prévu, le cas échéant
+- `assets/` : emplacement de ressources à ajouter, le cas échéant
+
+## Statut
+
+Squelette de démarrage uniquement; les fonctionnalités listées sont prévues et ne sont pas déclarées comme implémentées.
+Suivi central : https://github.com/secouworld/github-sync/blob/main/GITHUB_PROJECTS_SYNC.md
