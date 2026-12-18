@@ -13,6 +13,13 @@ Enseignants, directions d’établissement, formateurs, conseillers d’orientat
 ## Démarrage
 Définir les rôles utilisateurs, l’accessibilité, les règles de conservation des données et un premier cas d’usage. Utiliser uniquement des données fictives pour les prototypes.
 
+## Ressources pratiques
+- [Atelier interactif autonome : lire un graphique](TUTORIEL.md)
+- [Ouvrir l’activité dans un navigateur](examples/graphique-interactif.html)
+- [Modèle de séance](docs/modele-seance.md)
+
+L’activité fonctionne localement, sans compte ni transmission des réponses.
+
 Suivi central : [GITHUB_PROJECTS_SYNC.md](https://github.com/secouworld/github-sync/blob/main/GITHUB_PROJECTS_SYNC.md).
 ## Classement et suivi
 

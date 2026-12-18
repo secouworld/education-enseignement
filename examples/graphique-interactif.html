@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atelier local et interactif pour apprendre à lire un graphique.">
+  <title>Atelier : lire un graphique</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+
+    header, main, footer {
+      background: #fff;
+      border: 1px solid #d5deeb;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-block: 1rem;
+    }
+
+    h1, h2 { line-height: 1.2; }
+    h1 { color: #173b70; }
+    .note { color: #40516a; }
+
+    .chart-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 320px;
+      height: auto;
+    }
+
+    .grid { stroke: #d5deeb; stroke-width: 1; }
+    .axis { stroke: #172033; stroke-width: 2; }
+    .bar { fill: #2364aa; }
+    .label { fill: #172033; font: 14px system-ui, sans-serif; }
+    .bar-label { fill: #fff; font: 700 14px system-ui, sans-serif; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-block: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #aebbd0;
+      padding: 0.5rem;
+      text-align: left;
+    }
+
+    th { background: #eaf0f8; }
+    fieldset { border: 1px solid #aebbd0; border-radius: 0.5rem; margin-block: 1rem; }
+    legend { font-weight: 700; padding-inline: 0.3rem; }
+    label { display: block; padding: 0.25rem; }
+    button {
+      border: 0;
+      border-radius: 0.4rem;
+      background: #174f87;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      margin: 0.25rem 0.5rem 0.25rem 0;
+      padding: 0.65rem 1rem;
+    }
+
+    button:hover { background: #103b67; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #e29b18; outline-offset: 2px; }
+    .feedback { min-height: 1.6em; font-weight: 600; }
+    .correct { color: #17613a; }
+    .incorrect { color: #8a2e18; }
+    #result { font-size: 1.15rem; font-weight: 700; }
+
+    @media (max-width: 520px) {
+      body { padding: 0.75rem; }
+      header, main, footer { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="note">Atelier autonome · 15–25 minutes · données fictives</p>
+    <h1>Lire un graphique : croissance de plantules</h1>
+    <p>
+      Les valeurs ci-dessous sont un exemple inventé pour apprendre à lire des
+      mesures. Elles ne décrivent pas une expérience réelle.
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="graph-title">
+      <h2 id="graph-title">Observer avant de répondre</h2>
+      <figure>
+        <div class="chart-wrap">
+          <svg viewBox="0 0 640 360" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Hauteur fictive de plantules selon le jour</title>
+            <desc id="chart-desc">
+              Diagramme en barres. Les jours 0, 2, 4, 6 et 8 correspondent
+              respectivement à 0, 2, 5, 6 et 9 centimètres.
+            </desc>
+            <line class="grid" x1="82" y1="280" x2="600" y2="280"></line>
+            <line class="grid" x1="82" y1="230" x2="600" y2="230"></line>
+            <line class="grid" x1="82" y1="180" x2="600" y2="180"></line>
+            <line class="grid" x1="82" y1="130" x2="600" y2="130"></line>
+            <line class="grid" x1="82" y1="80" x2="600" y2="80"></line>
+            <line class="axis" x1="82" y1="30" x2="82" y2="280"></line>
+            <line class="axis" x1="82" y1="280" x2="600" y2="280"></line>
+            <text class="label" x="48" y="285">0</text>
+            <text class="label" x="48" y="235">2</text>
+            <text class="label" x="48" y="185">4</text>
+            <text class="label" x="48" y="135">6</text>
+            <text class="label" x="48" y="85">8</text>
+            <text class="label" transform="translate(20 210) rotate(-90)">Hauteur (cm)</text>
+            <rect class="bar" x="125" y="280" width="56" height="0"></rect>
+            <rect class="bar" x="220" y="230" width="56" height="50"></rect>
+            <rect class="bar" x="315" y="155" width="56" height="125"></rect>
+            <rect class="bar" x="410" y="130" width="56" height="150"></rect>
+            <rect class="bar" x="505" y="55" width="56" height="225"></rect>
+            <text class="label" x="135" y="305">0</text>
+            <text class="label" x="230" y="305">2</text>
+            <text class="label" x="325" y="305">4</text>
+            <text class="label" x="420" y="305">6</text>
+            <text class="label" x="515" y="305">8</text>
+            <text class="label" x="260" y="340">Jour d’observation</text>
+            <text class="bar-label" x="235" y="250">2</text>
+            <text class="bar-label" x="330" y="175">5</text>
+            <text class="bar-label" x="425" y="150">6</text>
+            <text class="bar-label" x="520" y="75">9</text>
+          </svg>
+        </div>
+        <figcaption>
+          Série entièrement fictive : hauteur relevée à cinq jours espacés de
+          deux jours. Chaque barre représente une observation.
+        </figcaption>
+      </figure>
+
+      <table>
+        <caption>Valeurs du graphique — exemple fictif</caption>
+        <thead>
+          <tr><th scope="col">Jour</th><th scope="col">Hauteur (cm)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>0</td></tr>
+          <tr><th scope="row">2</th><td>2</td></tr>
+          <tr><th scope="row">4</th><td>5</td></tr>
+          <tr><th scope="row">6</th><td>6</td></tr>
+          <tr><th scope="row">8</th><td>9</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Vérifier sa lecture</h2>
+      <p>Choisir une réponse pour chaque question, puis demander une correction.</p>
+      <form id="quiz">
+        <fieldset data-answer="cm" data-explanation="L’axe vertical indique explicitement la hauteur en centimètres.">
+          <legend>1. Quelle unité mesure l’axe vertical ?</legend>
+          <label><input type="radio" name="q1" value="jours" required> Les jours</label>
+          <label><input type="radio" name="q1" value="cm"> Les centimètres</label>
+          <label><input type="radio" name="q1" value="barres"> Le nombre de barres</label>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset data-answer="6" data-explanation="La barre du jour 6 atteint la valeur 6 sur l’axe de hauteur.">
+          <legend>2. Quelle hauteur est représentée au jour 6 ?</legend>
+          <label><input type="radio" name="q2" value="5" required> 5 cm</label>
+          <label><input type="radio" name="q2" value="6"> 6 cm</label>
+          <label><input type="radio" name="q2" value="8"> 8 cm</label>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset data-answer="difference" data-explanation="La série est fictive et ne représente qu’une suite de cinq observations; elle ne permet pas de généraliser à toutes les graines.">
+          <legend>3. Quelle conclusion est la plus prudente ?</legend>
+          <label><input type="radio" name="q3" value="universelle" required> Toutes les graines grandissent toujours de la même façon.</label>
+          <label><input type="radio" name="q3" value="difference"> Cette série fictive augmente, mais ne suffit pas à généraliser.</label>
+          <label><input type="radio" name="q3" value="cause"> La lumière est forcément la cause de la croissance.</label>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset data-answer="7" data-explanation="Au jour 8, la mesure est 9 cm; au jour 2, elle est 2 cm. La différence est 9 − 2 = 7 cm.">
+          <legend>4. Quelle est la différence entre les mesures des jours 2 et 8 ?</legend>
+          <label><input type="radio" name="q4" value="5" required> 5 cm</label>
+          <label><input type="radio" name="q4" value="7"> 7 cm</label>
+          <label><input type="radio" name="q4" value="11"> 11 cm</label>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+
+        <button type="submit">Vérifier mes réponses</button>
+        <button type="reset">Recommencer</button>
+      </form>
+      <p id="result" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Activité créée pour le dépôt education-enseignement. Aucune réponse
+      n’est envoyée ou sauvegardée. Les données sont fictives.
+    </p>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#quiz");
+    const result = document.querySelector("#result");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const questions = [...form.querySelectorAll("fieldset")];
+      let score = 0;
+
+      questions.forEach((question, index) => {
+        const chosen = answers.get(`q${index + 1}`);
+        const correct = chosen === question.dataset.answer;
+        const feedback = question.querySelector(".feedback");
+
+        score += Number(correct);
+        feedback.textContent = `${correct ? "Correct." : "À revoir."} ${question.dataset.explanation}`;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      });
+
+      result.textContent = `Résultat : ${score} sur ${questions.length}. Relisez les explications, puis recommencez si vous le souhaitez.`;
+    });
+
+    form.addEventListener("reset", () => {
+      for (const feedback of form.querySelectorAll(".feedback")) {
+        feedback.textContent = "";
+        feedback.className = "feedback";
+      }
+      result.textContent = "";
+    });
+  </script>
+</body>
+</html>
